@@ -1,4 +1,12 @@
-# The Basics
+## Table of Contents
+* The Basics
+  * Adding New Surrounds
+  * Deleting Surrounds
+  * Changing Surrounds
+
+---
+
+## The Basics
 
 This plugin serves to help you accomplish three common actions quickly and
 efficiently:
@@ -9,7 +17,7 @@ efficiently:
 
 The following examples are all run from Normal mode, unless otherwise specified.
 
-## Adding New Surrounds
+### Adding New Surrounds
 
 By default, adding new surrounds is done by the keymap prefix `ys`, which can be
 thought of as meaning "you surround". It is used via `ys[object][char]`, where
@@ -45,7 +53,7 @@ delimiter pair,
 > then it will simply get duplicated on the left and right of the selection,
 > e.g. `ysiw*` will surround the current word with asterisks. -->
 
-## Deleting Surrounds
+### Deleting Surrounds
 
 By default, deleting surrounding pairs is done by the keymap prefix `ds`, which
 can be thought of as meaning "delete surround". It is used via `ds[char]`, where
@@ -68,7 +76,7 @@ From here, typing `ds(` means "delete surrounding parentheses", yielding:
 requirenvim-surround.setup()
 ```
 
-## Changing Surrounds
+### Changing Surrounds
 
 By default, changing surrounding pairs is done by the keymap prefix `cs`, which
 can be thought of as meaning "change surround". It is used via

@@ -1,11 +1,11 @@
 ## Table of Contents
 
 * [Migrating from
-  `vim-surround`](https://github.com/kylechui/nvim-surround/wiki/Migrating-From-Another-Plugin#migrating-from-vim-surround)
+  `vim-surround`](#migrating-from-vim-surround)
 * [Migrating from
-  `vim-sandwich`](https://github.com/kylechui/nvim-surround/wiki/Migrating-From-Another-Plugin#migrating-from-vim-sandwich)
+  `vim-sandwich`](#migrating-from-vim-sandwich)
 * [Migrating from
-  `mini.surround`](https://github.com/kylechui/nvim-surround/wiki/Migrating-From-Another-Plugin#migrating-from-minisurround)
+  `mini.surround`](#migrating-from-minisurround)
 
 ***
 

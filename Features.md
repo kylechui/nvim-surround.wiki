@@ -1,6 +1,19 @@
 ## Table of Contents
 
-* TODO: Link to sections here
+* [Cursor Anchoring](#cursor-anchoring)
+  * [Example 1](#example-1)
+* [Forward/Reverse Searching](#forward%2Freverse-searching)
+  * [Example 1](#example-1-2)
+  * [Example 2](#example-2)
+* [Aliasing](#aliasing)
+  * [Single Character Aliases](#single-character-aliases)
+  * [Tabular Aliases](#tabular-aliases)
+    * [Example 1](#example-1-3)
+    * [Example 2](#example-2-2)
+* [Function-evaluated Surrounds](#function-evaluated-surrounds)
+* [Dot-repeating](#dot-repeating)
+  * [Example 1](#example-1-4)
+* [Visual Surrounds](#visual-surrounds)
 
 ***
 
@@ -170,8 +183,66 @@ If the cursor sits on the `l` in `lot`, and `dss......` is typed:
 
 ## Function-evaluated Surrounds
 
-* TODO: Link to Surrounds Showcase
-* TODO: Add note about `vim.fn.input()`
+With basic surrounds, we mapped characters to tables of delimiters (left and
+right). In this section we introduce function-evaluated surrounds, where each
+character maps to a function that *returns* a table of delimiters.
+
+### Example 1
+
+The most basic example is a function that returns a static pair of text, e.g.
+
+```lua
+require("nvim-surround").buffer_setup({
+    delimiters = {
+        pairs = {
+            ["f"] = { "function_name(", ")" },
+        },
+    },
+})
+```
+
+Now when you type `ysiwf`, you will surround the word with `function_name(` on
+the left, and `)` on the right. However, this isn't particularly useful, since
+we rarely ever have the same function name over and over again. Let's switch
+things up by introducing user input.
+
+### Example 2
+
+One major benefit of using a function to return a surrounding pair instead of
+just providing the surrounding pair itself is that it unlocks the potential for
+*dynamically created* surrounding pairs. For example:
+
+```lua
+require("nvim-surround").buffer_setup({
+    delimiters = {
+        pairs = {
+            ["f"] = function()
+                return {
+                    vim.fn.input({
+                        prompt = "Enter the function name: "
+                    }) .. "(",
+                    ")",
+                }
+            end,
+        },
+    },
+})
+```
+
+Now the user is queried every single time for the function name, and this
+generalizes the purpose of this surround. For inspiration/more examples on how
+to use function-evaluated surrounds, check out the [Surrounds
+Showcase](https://github.com/kylechui/nvim-surround/discussions/53).
+
+**Warning**: Since we are using `vim.fn.input()`, keyboard interrupts are not
+handled properly. It can be wise to use a protected call to allow for `<C-c>` as
+an input. See [the default
+config](https://github.com/kylechui/nvim-surround/blob/main/lua/nvim-surround/config.lua)
+for details.
+
+**Warning**: Despite the similar name, `vim.ui.input()` is *very different* from
+`vim.fn.input()`, namely it is *non-blocking and asynchronous*. This causes
+problems with `nvim-surround` and will not work.
 
 ## Dot-repeating
 

@@ -1,9 +1,9 @@
 ## Table of Contents
 
-* [The Basics](https://github.com/kylechui/nvim-surround/wiki/Getting-Started-for-Beginners#the-basics)
-  * [Adding New Surrounds](https://github.com/kylechui/nvim-surround/wiki/Getting-Started-for-Beginners#adding-new-surrounds)
-  * [Deleting Surrounds](https://github.com/kylechui/nvim-surround/wiki/Getting-Started-for-Beginners#deleting-surrounds)
-  * [Changing Surrounds](https://github.com/kylechui/nvim-surround/wiki/Getting-Started-for-Beginners#changing-surrounds)
+* [The Basics](#the-basics)
+  * [Adding New Surrounds](#adding-new-surrounds)
+  * [Deleting Surrounds](#deleting-surrounds)
+  * [Changing Surrounds](#changing-surrounds)
 
 ***
 

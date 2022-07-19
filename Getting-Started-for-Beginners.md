@@ -16,6 +16,9 @@ efficiently:
 * Deleting the surrounding delimiter pair (around the cursor)
 * Changing the surrounding delimiter pair (around the cursor) to another pair
 
+`nvim-surround`'s default keymaps are *an extension* of (Neo)Vim's builtin
+grammar, where you have `[verb][object]`, e.g. `dw` for "delete word".
+
 The following examples are all run from Normal mode, unless otherwise specified.
 
 ### Adding New Surrounds
@@ -47,12 +50,6 @@ local str = ("'This' is a sentence")
 
 Surrounds can also be added by first selecting the text *in Visual mode*, then
 pressing `S[char]`, e.g. `VS]`.
-
-<!-- TODO: Figure out if this should be default behavior or not
-> **Note**: By default, if a `char` is not associated with any
-delimiter pair,
-> then it will simply get duplicated on the left and right of the selection,
-> e.g. `ysiw*` will surround the current word with asterisks. -->
 
 ### Deleting Surrounds
 

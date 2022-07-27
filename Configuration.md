@@ -120,11 +120,21 @@ find = "[%w_]+%b()"
 
 The value of this optional key is a string that is interpreted as a [Lua
 pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), and is used to
-narrow down the found selection to the selections to be deleted. If this key is
-omitted, then the delimiter pair is assumed to exist at the ends of the
-selection, and the length of the pair given in the `add` key is used to discern
-the selections. For example, the `]` surround omits the `delete` key, the length
-of both `[` and `]` is 1, so the first and last characters get deleted.
+narrow down the found selection to the selections to be deleted. The way this is
+done is via match groups, where match groups determine what the left and right
+delimiters are. However, due to quirks of the Lua language, **four** match
+groups are needed:
+
+* The match group containing the left delimiter
+* An empty match group `()` *immediately following* the first group
+* The match group containing the right delimiter
+* An empty match group `()` *immediately following* the second group
+
+If this key is omitted, then the delimiter pair is assumed to exist at the ends
+of the selection, and the length of the pair given in the `add` key is used to
+discern the selections. For example, the `]` surround omits the `delete` key,
+the length of both `[` and `]` is 1, so the first and last characters get
+deleted.
 
 #### `change`
 
@@ -138,10 +148,11 @@ locations.
 
 Like `delete`, the value of this key is a string that is interpreted as a [Lua
 pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), and is used to
-narrow down the found selection to the selections to be changed. This is
-explicitly a different string from the `delete` key, since it is often the case
-that deleting and changing surrounding pairs affect two different selections.
-For example, deleting a function call includes the parentheses, but
+narrow down the found selection to the selections to be changed. Again, you must
+provide all four match groups, two for the selections and two empty groups. This
+is explicitly a different string from the `delete` key, since it is often the
+case that deleting and changing surrounding pairs affect two different
+selections. For example, deleting a function call includes the parentheses, but
 changing (renaming) it does not.
 
 ##### `replacement`

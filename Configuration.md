@@ -15,9 +15,15 @@ branch](https://github.com/kylechui/nvim-surround/tree/pattern-matching), and
       * [`replacement`](#replacement)
   * [`aliases`](#aliases)
   * [`move_cursor`](#move-cursor)
-* [Syntax Sugar]()
-* [Case Study: HTML Tags]()
-* [Case Study: Function Calls]()
+* [Syntax Sugar](#syntax-sugar)
+* [Case Study: HTML Tags](#case-study%3A-html-tags)
+  * [Adding a HTML Tag](#adding-a-html-tag)
+  * [Deleting a HTML Tag](#deleting-a-html-tag)
+  * [Changing a HTML Tag](#changing-a-html-tag)
+* [Case Study: Function Calls](#case-study%3A-function-calls)
+  * [Adding a Function Call](#adding-a-function-call)
+  * [Deleting a Function Call](#deleting-a-function-call)
+  * [Changing a Function Call](#changing-a-function-call)
 
 ***
 
@@ -164,6 +170,10 @@ function is used to replace the deleted delimiters. If it is omitted, then the
 `add` key for a user-queried character is used to provide the replacement.
 
 ### `aliases`
+
+TODO
+
+### `move_cursor`
 
 TODO
 

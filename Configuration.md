@@ -15,7 +15,6 @@ branch](https://github.com/kylechui/nvim-surround/tree/pattern-matching), and
       * [`replacement`](#replacement)
   * [`aliases`](#aliases)
   * [`move_cursor`](#move-cursor)
-* [Syntax Sugar](#syntax-sugar)
 * [Case Study: HTML Tags](#case-study%3A-html-tags)
   * [Adding a HTML Tag](#adding-a-html-tag)
   * [Deleting a HTML Tag](#deleting-a-html-tag)
@@ -47,6 +46,35 @@ Furthermore, when you call `require("nvim-surround").buffer_setup` the provided
 configuration overrides your global configuration where there are conflicts, and
 uses them otherwise.
 
+### Definitions
+
+A *selection* is a table with two keys `first_pos` and `last_pos`, each of which
+is a pair of integers representing a line number/column pair, inclusive. For
+example:
+
+```lua
+local selection = {
+    first_pos = { 1, 1 },
+    last_pos = { 10, 5 },
+}
+```
+
+A pair of *selections* is a table with two keys `left` and `right`, each of
+which is a selection, inclusive. For example:
+
+```lua
+local selections = {
+    left = {
+        first_pos = { 1, 1 },
+        last_pos = { 1, 3 },
+    },
+    right = {
+        first_pos = { 5, 6 },
+        last_pos = { 6, 3 },
+    },
+}
+```
+
 ### Modifying Defaults
 
 The [default
@@ -58,17 +86,14 @@ disables `b` and `B` as aliases, and uses them to add LaTeX-style braces instead
 of their defaults.
 
 ```lua
-require("nvim-surround").setup({
+-- Put this in ftplugin/tex.lua
+require("nvim-surround").buffer_setup({
     delimiters = {
         ["b"] = {
-            add = function()
-                return { { "\\left(" }, { "\\right)" } }
-            end,
+            add = { "\\left(", "\\right)" },
         },
         ["B"] = {
-            add = function()
-                return { { "\\left{" }, { "\\right}" } }
-            end,
+            add = { "\\left{", "\\right}" },
         },
     },
     aliases = {
@@ -81,29 +106,55 @@ require("nvim-surround").setup({
 ### `keymaps`
 
 The values of this table are strings or `false`. If a string, then that string
-is the prefix to trigger a certain action. If `false`, then the keymap is
+is the keymap used to trigger a certain action. If `false`, then the keymap is
 disabled.
 
 ### `delimiters`
 
 This table contains the definitions for all the various surround actions. Each
-key must be a string of *exactly one character*, and maps to a table with the
-following three (optional) keys.
+key must be a string of *exactly one character* (with one exception), and maps
+to a table with the following three (optional) keys.
 
 The one exception to this rule is the key `invalid_key_behavior`, which defines
 what behavior is exhibited when a key doesn't exist, i.e. throw an error, do
-nothing, or something else entirely. TODO: Find a better place to explain this,
-restructure code to accept functions instead of just Lua patterns.
+nothing, or something else entirely. TODO: Find a better place to explain this.
 
 #### `add`
 
-The value of this key is always a function that returns the delimiter pair that
-is used when adding a new surround to the buffer (via `insert`/`normal`/`visual`
-or any of their variants).
+The value of this key is a function that returns the delimiter pair that is used
+when adding a new surround to the buffer (via `insert`/`normal`/`visual` or any
+of their variants).
 
 **Note**: `nvim-surround` uses the idea that tables of strings denote multi-line
 strings. Delimiters are pairs of tables of strings, with the first element
 denoting the left delimiter, and the second element denoting the right.
+
+If the delimiter pairs to be added are static, then the function can be omitted
+and the `add` key can directly take on the value of the table. Furthermore,
+delimiters that are just a single line can be represented by a string, instead
+of a table with one element. For example, the following configurations are
+equivalent:
+
+```lua
+-- "Standard" form
+require("nvim-surround").buffer_setup({
+    delimiters = {
+        ["*"] = {
+            add = function()
+                return { { "multi", "line", "string" }, { "single-line string" } },
+            end,
+        },
+    },
+})
+-- Using syntactic sugar
+require("nvim-surround").buffer_setup({
+    delimiters = {
+        ["*"] = {
+            add = { { "multi", "line", "string" }, "single-line string" },
+        },
+    },
+})
+```
 
 While these delimiter pairs can be static, anything can be run in these
 functions. User input, the current buffer's contents, and even Tree-sitter
@@ -111,21 +162,19 @@ queries are all fair game to be used when determining the delimiter pair.
 
 #### `find`
 
-The value of this optional key is a string that is interpreted as a [Lua
-pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), and is used to find
-the selection that includes the delimiter pair to be modified. If it is omitted,
-then `nvim-surround` defaults to using the `a[char]` text-object to find the
-selection. For example, when modifying parentheses, the `a)` text-object already
-exists, so the `find` key is omitted.
-
-```lua
-find = "[%w_]+%b()"
-```
+The value of the `find` key is either a function that returns a *selection*
+or a string that is interpreted as a [Lua
+pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), which is used to
+find the selection that includes the delimiter pair to be modified. If it is
+omitted, then `nvim-surround` defaults to using the `a[char]` text-object to
+find the selection. For example, when modifying parentheses, the `a)`
+text-object already exists, so the `find` key is omitted.
 
 #### `delete`
 
-The value of this optional key is a string that is interpreted as a [Lua
-pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), and is used to
+The value of this optional key is a function that returns a pair of
+*selections*, or a string that is interpreted as a [Lua
+pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), which is used to
 narrow down the found selection to the selections to be deleted. The way this is
 done is via match groups, where match groups determine what the left and right
 delimiters are. However, due to quirks of the Lua language, **four** match
@@ -152,7 +201,8 @@ locations.
 
 ##### `target`
 
-Like `delete`, the value of this key is a string that is interpreted as a [Lua
+Like `delete`, the value of this key is a function, or string that is
+interpreted as a [Lua
 pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), and is used to
 narrow down the found selection to the selections to be changed. Again, you must
 provide all four match groups, two for the selections and two empty groups. This
@@ -176,11 +226,6 @@ TODO
 ### `move_cursor`
 
 TODO
-
-## Syntax Sugar
-
-TODO: This section should just go over the "translation layer", which I have yet
-to write
 
 ## Case Study: HTML Tags
 

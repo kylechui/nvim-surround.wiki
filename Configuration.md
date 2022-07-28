@@ -5,10 +5,12 @@ branch](https://github.com/kylechui/nvim-surround/tree/pattern-matching), and
 ## Table of Contents
 
 * [The Basics](#the-basics)
+  * [Definitions](#definitions)
   * [Modifying Defaults](#modifying-defaults)
   * [`keymaps`](#keymaps)
   * [`delimiters`](#delimiters)
     * [`add`](#add)
+    * [`find`](#find)
     * [`delete`](#delete)
     * [`change`](#change)
       * [`target`](#target)

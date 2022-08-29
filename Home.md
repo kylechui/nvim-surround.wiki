@@ -8,5 +8,7 @@ useful, consider leaving us a :star2:
   notable differences
 * [Features](features) - A more detailed overview of what features/behaviors
   `nvim-surround` exhibits, with examples
+* [For Developers](for-developers) - An overview of the codebase for prospective
+  contributors
 * [Surrounds Showcase](https://github.com/kylechui/nvim-surround/discussions/53)
   \- A community-created list of cool and useful surrounds
